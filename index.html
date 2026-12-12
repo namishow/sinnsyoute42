@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：開国・開港貿易</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0d9488 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scroll"></i> 高校日本史探究 プリントNo.42 完全網羅（近代スタート！）
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>開国・開港貿易マスタークイズ</span>
+        </h1>
+        <p class="text-teal-100 text-xs md:text-sm mt-1">アヘン戦争後の海外圧力、ペリー・プチャーチン来航と日米・日露和親条約、老中阿部正弘の安政の改革、ハリスと日米修好通商条約（安政の五ヵ国条約）、そして開港後の貿易構造変化・五品江戸廻送令・金貨流出と万延小判まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-teal-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-ship"></i><i class="fa-solid fa-compass"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">開国・開港貿易 全22問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.42の全範囲（史料読解・貿易グラフ・金銀比価の仕組みまで）を徹底網羅した4択小テストです。<br>
+                オランダ国王ウィレム2世・ビッドル・ペリー・プチャーチン・阿部正弘・ハリス・堀田正睦・井伊直弼・新見正興・勝海舟、そして生糸・茶と毛織物・綿織物の貿易構造、五品江戸廻送令、金銀比価1:5と1:15による金貨流出・万延小判改鋳まで完全収録！
+            </p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-4 mb-6 text-left border border-teal-200">
+                <h3 class="font-bold text-teal-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-teal-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント42要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-teal-700 to-blue-700 hover:from-teal-600 hover:to-blue-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-teal-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 22</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-teal-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-teal-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-teal-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-teal-700 tracking-wider uppercase">開国・開港貿易 (No.42)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-teal-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-5 mb-5 border border-teal-200">
+                <div class="text-xs text-teal-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-teal-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-teal-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-teal-950">22問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-teal-700 hover:bg-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント42要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-teal-100/80 text-xs">
+        高校日本史探究 授業プリントNo.42「開国・開港貿易」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-teal-700"></i> 開国・開港貿易（プリントNo.42）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント42の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">⚓ 1. 開国への道のりと和親条約・安政の改革</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>開国圧力</b>：アヘン戦争（1840〜42）→天保の薪水給与令（1842）、<b>オランダ国王ウィレム2世</b>の開国勧告（1844）、<b>ビッドル</b>浦賀来航（1846）、<b>ペリー</b>浦賀来航（1853・大統領フィルモアの国書）。</li>
+                        <li><b>日米和親条約（1854）</b>：①<b>下田・箱館</b>の開港（薪水・食料・石炭供給）、②<b>片務的最恵国待遇</b>、③外交官（領事）の駐在（下田）。</li>
+                        <li><b>日露和親条約（1854・プチャーチン）</b>：①下田・箱館・<b>長崎</b>の開港、②<b>択捉島以南＝日本領、得撫島以北＝ロシア領</b>、③<b>樺太（サハリン）は両国民雑居</b>、④片務的最恵国待遇。</li>
+                        <li><b>安政の改革（老中阿部正弘）</b>：朝廷報告・諸大名諮問・徳川斉昭の幕政参画、台場築造・講武所・長崎海軍伝習所・大船建造解禁・蕃書調所。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                    <span class="font-bold text-blue-900 block mb-1">📜 2. 日米修好通商条約（安政の五ヵ国条約）</span>
+                    <ul class="list-disc list-inside space-y-1 text-blue-950">
+                        <li><b>調印過程</b>：米総領事<b>ハリス</b>が通商要求→老中<b>堀田正睦</b>が条約勅許に失敗→大老<b>井伊直弼</b>が無勅許調印（1858）→米・蘭・露・英・仏と<b>安政の五ヵ国条約</b>締結。批准書交換は外国奉行<b>新見正興</b>（勝海舟ら咸臨丸随行）。</li>
+                        <li><b>内容（全14ヵ条）</b>：①<b>神奈川・長崎・新潟・兵庫</b>の開港（下田閉鎖）と<b>江戸・大坂</b>の開市、②居留地での自由貿易、③別冊貿易章程による協定関税制（<b>関税自主権の欠如</b>）、④<b>領事裁判権（治外法権）</b>の容認。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🚢 3. 開港貿易（1859〜）と国内経済の大混乱</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>貿易構造</b>：横浜・長崎・箱館の3港で開始（横浜が約80%以上、相手国は<b>イギリス</b>が約8割）。輸出品＝<b>生糸・茶</b>・蚕卵紙・海産物、輸入品＝<b>毛織物・綿織物</b>・武器・船舶・綿糸。当初は<b>輸出超過</b>→のち輸入超過。</li>
+                        <li><b>産業・流通への影響</b>：製糸・製茶業はマニュファクチュア発達、在来絹織物（原料不足）や綿作・綿織物は打撃。在郷商人の直送で江戸問屋混乱→1860年<b>五品江戸廻送令</b>（雑穀・水油・蠟・呉服・生糸）を出すも失敗。</li>
+                        <li><b>金貨流出とインフレ</b>：内外の金銀比価の差（日本<b>1：5</b> vs 外国<b>1：15</b>）により日本の金貨（小判）が大量流出→幕府は金の含有量を約3分の1に減らした<b>万延小判（1860）</b>を改鋳し、物価騰貴に拍車！</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects Synthesizer
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn('Web Audio API init skipped:', e);
+                }
+            }
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(volume, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (e) {
+                    console.warn('Audio playback error:', e);
+                }
+            }
+            playCorrect() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ピンポン♪（明るく爽やかな2音和音）
+                this.playTone(659.25, 'sine', now, 0.16, 0.25);        // E5
+                this.playTone(880.00, 'sine', now + 0.13, 0.35, 0.28); // A5
+                this.playTone(1318.5, 'triangle', now + 0.13, 0.35, 0.12); // E6
+            }
+            playWrong() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ブブー（低音の不協和音）
+                this.playTone(146.83, 'sawtooth', now, 0.22, 0.2);        // D3
+                this.playTone(138.59, 'sawtooth', now + 0.18, 0.32, 0.2); // C#3
+            }
+            playFinish() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ファンファーレ♪
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', now + i * 0.12, 0.35, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-teal-700';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (22 Questions - Sheet No.42)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 欧米の開国要求：アヘン戦争・オランダ国王勧告 (No.42)",
+                question: "1840〜1842年のアヘン戦争で清がイギリスに敗れたことを受け、幕府が従来の異国船打払令を緩和した法令と、1844年に蒸気船の発達など世界情勢の変化を説いて幕府に開国を勧告した人物の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "天保の薪水給与令 ／ オランダ国王ウィレム2世",
+                dummyAnswers: [
+                    "海賊取締令 ／ イギリス女王ヴィクトリア",
+                    "寛政異学の禁 ／ ロシア皇帝ニコライ1世",
+                    "人返しの法 ／ アメリカ大統領フィルモア"
+                ],
+                explanation: "清の敗北に衝撃を受けた幕府は1842年に天保の薪水給与令を出し、1844年にはオランダ国王ウィレム2世が親書で開国を勧告しました（幕府は拒絶）。"
+            },
+            {
+                category: "2. アメリカの接近：ビッドルとペリーの来航 (No.42)",
+                question: "19世紀半ばのアメリカの日本接近に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1853年、東インド艦隊司令長官ペリーは軍艦4隻を率いて長崎に来航し、大統領リンカンの国書を老中井伊直弼に手渡した。",
+                dummyAnswers: [
+                    "アメリカは中国（清）貿易の太平洋航路の中継地や、北太平洋で操業する捕鯨船の薪水・食料補給のための寄港地を求めていた。",
+                    "1846年、東インド艦隊司令長官ビッドルが軍艦2隻を率いて浦賀に来航し国交・通商を求めたが、幕府は拒絶した。",
+                    "1853年、ペリーは軍艦4隻（黒船）を率いて浦賀に来航し、大統領フィルモアの国書を幕府に受け取らせた。"
+                ],
+                explanation: "ペリー（1853年・浦賀来航）が持参したのは大統領「フィルモア」の国書で、応対した老中首座は「阿部正弘」です！"
+            },
+            {
+                category: "3. ペリー来航時の幕府の対応：阿部正弘 (No.42)",
+                question: "1853年のペリー来航という未曾有の危機に際し、老中首座・阿部正弘がとった前例のない対応として、正しいものはどれか？",
+                correctAnswer: "幕府独裁の伝統を破って朝廷に状況を報告するとともに、諸大名や幕臣・町人にまでアメリカ国書の写しを示して意見を求め（諮問し）た。",
+                dummyAnswers: [
+                    "朝廷や諸大名には一切秘密にしたまま、即座に江戸湾の砲台から黒船へ一斉砲撃を行って撃退した。",
+                    "将軍徳川家定の独断で直ちに自由貿易を許可する通商条約に調印し、翌日に朝廷へ事後報告した。",
+                    "外国奉行に大塩平八郎を任命し、大坂の豪商から集めた御用金でアメリカ艦隊をすべて買い取った。"
+                ],
+                explanation: "阿部正弘は「開かれた幕政」へと舵を切り、朝廷への奏聞や諸大名への諮問を行ったため、結果として朝廷や雄藩の政治的発言力が高まりました。"
+            },
+            {
+                category: "4. 日米和親条約（神奈川条約・1854年）の内容 (No.42)",
+                question: "1854年、再来航したペリーと幕府の間で締結された「日米和親条約」の内容として、誤っているものはどれか？",
+                correctAnswer: "横浜・長崎・新潟・兵庫の4港を開港し、自由貿易を行うことと領事裁判権を認めた。",
+                dummyAnswers: [
+                    "伊豆の下田と松前地の箱館（函館）の2港を開港し、アメリカ船に薪水・食料・石炭などの欠乏品を供給することを認めた。",
+                    "第九ヶ条で、日本が他国に与えた有利な条件をアメリカにも無条件で適用する「片務的最恵国待遇」を定めた。",
+                    "アメリカ外交官（総領事）の下田駐在を認め、のちに初代総領事ハリスが下田の玉泉寺に着任した。"
+                ],
+                explanation: "日米和親条約（1854）で開港したのは「下田・箱館」の2港のみで、まだ通商（貿易）は認められていません！横浜（神奈川）・長崎・新潟・兵庫の開港は1858年の日米修好通商条約です。"
+            },
+            {
+                category: "5. プチャーチン来航と日露和親条約（1854年） (No.42)",
+                question: "1853年に長崎に来航し、翌1854年に幕府と「日露和親条約」を締結したロシア使節と、同条約で定められた国境線・領土規定の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "プチャーチン ／ 択捉島以南を日本領、得撫島（ウルップ島）以北をロシア領とし、樺太（サハリン）は両国民雑居とする。",
+                dummyAnswers: [
+                    "レザノフ ／ 樺太全島を日本領とし、千島列島全島をロシア領とする。",
+                    "ラクスマン ／ 択捉島以北を日本領とし、北海道（蝦夷地）の半分をロシアに割譲する。",
+                    "ゴローウニン ／ 千島列島を両国民雑居とし、樺太の北緯50度線を国境とする。"
+                ],
+                explanation: "日露和親条約（1854・プチャーチン）では①下田・箱館・長崎の開港、②択捉島以南＝日本領・得撫島以北＝ロシア領、③樺太は両国民雑居、④片務的最恵国待遇が定められました！"
+            },
+            {
+                category: "6. 老中阿部正弘の「安政の改革」 (No.42)",
+                question: "ペリー来航後、老中首座・阿部正弘が海防強化と人材登用を目指して推進した「安政の改革」の施策として、誤っているものはどれか？",
+                correctAnswer: "大名による大型船の建造を厳禁する新たな武家諸法度を発布し、蘭学の研究をすべて禁止した。",
+                dummyAnswers: [
+                    "前水戸藩主・徳川斉昭を海防参与として幕政に参画させ、勝海舟・大久保一翁・川路聖謨・岩瀬忠震ら有能な人材を登用した。",
+                    "江戸湾防備のために品川沖に台場（砲台）を築造し、武術訓練機関の講武所や、洋書翻訳・研究機関の蕃書調所を設けた。",
+                    "500石以上の大船建造の禁を解禁し、オランダ海軍士官から近代航海術・海軍技術を学ぶ長崎海軍伝習所を設置した。"
+                ],
+                explanation: "安政の改革では大船建造の禁を解禁し、長崎海軍伝習所・講武所・蕃書調所の設立や品川台場の築造など、急速な海防・洋式軍事技術の導入を進めました。"
+            },
+            {
+                category: "7. ハリスの通商要求と無勅許調印 (No.42)",
+                question: "日米修好通商条約の締結に至る政治過程に関する説明として、誤っているものはどれか？",
+                correctAnswer: "老中・堀田正睦が自ら京都へ上洛して孝明天皇に奏請したところ、天皇は即座に日米修好通商条約の勅許を与えた。",
+                dummyAnswers: [
+                    "下田に着任したアメリカ総領事ハリスは、江戸城で13代将軍徳川家定に謁見し、アロー戦争における清の敗北などを説いて通商条約の締結を迫った。",
+                    "老中・堀田正睦は朝廷の権威を借りて反対派を抑えようと上洛したが、孝明天皇の強い反対により条約勅許を得られなかった。",
+                    "将軍継嗣問題（一橋派と南紀派の対立）のさなか大老に就任した彦根藩主・井伊直弼は、1858年、勅許を得ないまま（違勅調印で）日米修好通商条約に調印した。"
+                ],
+                explanation: "孝明天皇は外国嫌いで勅許を拒否したため、堀田正睦は失敗し、その後大老に就任した井伊直弼が1858年に無勅許調印（違勅調印）に踏み切りました！"
+            },
+            {
+                category: "8. 日米修好通商条約の開港場・開市場 (No.42)",
+                question: "1858年の日米修好通商条約（第3条）で定められた「開港場（4港）」と「開市場（2都市）」の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "開港：神奈川・長崎・新潟・兵庫（既存の箱館と合わせて5港、下田は閉鎖） ／ 開市：江戸・大坂",
+                dummyAnswers: [
+                    "開港：下田・箱館・堺・博多 ／ 開市：京都・名古屋",
+                    "開港：神奈川・下田・神戸・敦賀 ／ 開市：京都・大坂",
+                    "開港：横浜・長崎・鹿児島・浦賀 ／ 開市：江戸・京都"
+                ],
+                explanation: "日米修好通商条約では既存の箱館に加え、神奈川（実際の開港は横浜）・長崎・新潟・兵庫の4港を開港（下田は閉鎖）し、江戸・大坂を開市と定めました！"
+            },
+            {
+                category: "9. 日米修好通商条約の不平等性 (No.42)",
+                question: "日米修好通商条約（全14ヵ条および別冊貿易章程）が日本にとって不平等条約であった最大の理由（2つの権利の欠如・容認）として、正しい組み合わせはどれか？",
+                correctAnswer: "日本側に「関税自主権」がなく（協定関税制）、外国人に対して「領事裁判権（治外法権）」を認めたこと。",
+                dummyAnswers: [
+                    "日本が「関税自主権」を独占して輸入品に100%の関税をかけ、日本人の犯罪もすべてアメリカの裁判所で裁いたこと。",
+                    "アメリカ側が「領事裁判権」を完全に放棄し、日本側の要求通り輸出入関税を毎年自由に引き上げられたこと。",
+                    "開港場での自由貿易を一切禁止し、すべての取引を江戸幕府の直営会所を通じた幕府独占貿易としたこと。"
+                ],
+                explanation: "幕末の不平等条約の2大柱は「関税自主権の欠如（別冊貿易章程による協定関税制）」と「領事裁判権（治外法権）の容認」です！のちに明治政府が条約改正に全力を注ぐことになります。"
+            },
+            {
+                category: "10. 安政の五ヵ国条約と批准書交換使節 (No.42)",
+                question: "幕府が1858年に修好通商条約を結んだ「安政の五ヵ国」に含まれる5ヵ国と、1860年に批准書交換のためアメリカへ派遣された遣米使節の正使・随行艦（咸臨丸）艦長の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "アメリカ・オランダ・ロシア・イギリス・フランス ／ 正使：新見正興、咸臨丸艦長：勝海舟",
+                dummyAnswers: [
+                    "アメリカ・スペイン・ポルトガル・イギリス・ドイツ ／ 正使：岩倉具視、咸臨丸艦長：榎本武揚",
+                    "アメリカ・オランダ・清・朝鮮・イギリス ／ 正使：木戸孝允、咸臨丸艦長：坂本龍馬",
+                    "アメリカ・ロシア・プロイセン・イタリア・フランス ／ 正使：大久保利通、咸臨丸艦長：西郷隆盛"
+                ],
+                explanation: "安政の五ヵ国は「米・蘭・露・英・仏」！1860年の遣米使節は正使・新見正興（外国奉行）が米軍艦ポーハタン号で渡米し、随行船・咸臨丸を勝海舟（軍艦奉行並、福沢諭吉らも乗船）が指揮しました。"
+            },
+            {
+                category: "11. 開港貿易の開始（1859年）と貿易港・貿易相手国 (No.42)",
+                question: "1859年6月（旧暦）から始まった開港貿易の実態（グラフデータ）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "貿易港としては箱館と長崎が全体の90%以上を占め、最大の貿易相手国は条約を最初に結んだアメリカ（全体の8割以上）であった。",
+                dummyAnswers: [
+                    "1859年に貿易が開始されたのは横浜（神奈川）・長崎・箱館の3港である（新潟・兵庫の開港は明治維新前後まで延期された）。",
+                    "横浜港が全国の貿易額の約80%以上（1865年時点では輸出94.5%・輸入86.8%）を占める最大の貿易港となった。",
+                    "最大の貿易相手国は当時の「世界の工場」であったイギリスであり、輸出・輸入ともに全体の8割以上を占めた。"
+                ],
+                explanation: "条約を最初に結んだのはアメリカですが、当時の世界経済の覇者である「イギリス」が輸出入とも約8割以上を占め、港は「横浜」が圧倒的1位でした！"
+            },
+            {
+                category: "12. 開港直後の主要輸出品と主要輸入品 (No.42)",
+                question: "幕末の開港貿易における「主要輸出品」と「主要輸入品」の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "輸出品：生糸・茶・蚕卵紙・海産物 ／ 輸入品：毛織物・綿織物・武器・船舶・綿糸",
+                dummyAnswers: [
+                    "輸出品：毛織物・綿織物・武器・船舶 ／ 輸入品：生糸・茶・銅・海産物",
+                    "輸出品：石炭・鉄鉱石・精密機械・綿糸 ／ 輸入品：生糸・茶・漆器・陶磁器",
+                    "輸出品：砂糖・香料・象牙・綿織物 ／ 輸入品：生糸・茶・刀剣・硫黄"
+                ],
+                explanation: "輸出品のダントツ1位は「生糸」（全体の約8割）、2位は「茶」！輸入品はイギリス産業革命の産物である「毛織物・綿織物」や「武器・船舶・綿糸」で、当初は生糸・茶の急増により「輸出超過」でした！"
+            },
+            {
+                category: "13. 貿易収支の推移（輸出超過から輸入超過へ） (No.42)",
+                question: "プリントNo.42の貿易額推移グラフ（1861〜1867年）から読み取れる重要な変化として、正しいものはどれか？",
+                correctAnswer: "開港当初は生糸などの輸出が急増して「輸出超過」であったが、1866年以降は武器・船舶・綿織物などの輸入が急増し「輸入超過」へと転じた。",
+                dummyAnswers: [
+                    "開港当初から一貫して輸入が輸出の10倍以上あり、生糸はまったく輸出されなかった。",
+                    "幕府が保護関税を50%に引き上げたため、1866年以降は輸入が完全にゼロになった。",
+                    "1861年から1867年まで輸出額も輸入額も毎年まったく変化せず一定であった。"
+                ],
+                explanation: "重要キーワード「輸出超過から輸入超過」！開港直後は生糸・茶の輸出超過でしたが、幕末の動乱（長州征討など）で武器・船舶や綿織物の輸入が増え、1866年以降は輸入超過に転じました。"
+            },
+            {
+                category: "14. 開港貿易が国内産業（生産構造）に与えた影響 (No.42)",
+                question: "開港貿易の開始が日本の国内産業（生産構造）に与えた影響に関する説明として、誤っているものはどれか？",
+                correctAnswer: "安価な外国産綿織物・綿糸が大量に流入したため、日本の綿作や在来綿織物業は空前の好況を迎えて急成長した。",
+                dummyAnswers: [
+                    "海外からの旺盛な需要に応えるため、製糸業や製茶業が大きく発展し、養蚕地帯を中心に工場制手工業（マニュファクチュア）が発達した。",
+                    "良質な生糸が優先的に横浜へ送られて輸出されたため、西陣や桐生などの国内絹織物業は深刻な原料（生糸）不足と価格高騰で大きな打撃を受けた。",
+                    "イギリス製の安価な綿織物や綿糸が大量に輸入された結果、日本の綿作や在来綿織物業は競争に敗れて後退した。"
+                ],
+                explanation: "明暗がくっきり分かれました！成長したのは「製糸業・製茶業」、打撃を受けたのは「国内絹織物業（原料生糸不足）」と「綿作・綿織物業（安価な輸入品との競争）」です！"
+            },
+            {
+                category: "15. 流通機構の混乱と五品江戸廻送令（1860年） (No.42)",
+                question: "1860年、在郷商人が地方の生産地から開港場（横浜）へ商品を直送して江戸の問屋や国内市場が品不足に陥ったため、幕府が貿易統制と流通維持を図って発布した法令（対象5品目）はどれか？",
+                correctAnswer: "五品江戸廻送令（対象：雑穀・水油・蠟・呉服・生糸）",
+                dummyAnswers: [
+                    "株仲間解散令（対象：米・塩・酒・醤油・味噌）",
+                    "上知令（対象：鉄砲・火薬・刀剣・槍・弓矢）",
+                    "撰銭令（対象：慶長小判・元禄小判・正徳小判・文政小判・天保小判）"
+                ],
+                explanation: "1860年の「五品江戸廻送令」は、雑穀・水油・蠟・呉服・生糸の5品目を必ず江戸の問屋を経由させる法令でしたが、外国公使の抗議や在郷商人の抵抗により失敗に終わりました。"
+            },
+            {
+                category: "16. 内外の金銀比価の差による金貨流出 (No.42)",
+                question: "開港直後、日本の金貨（小判）が大量に海外へ流出した最大の原因（日本と外国の金銀比価の違い）として、正しいものはどれか？",
+                correctAnswer: "外国の金銀比価が約「1：15」であったのに対し、日本の金銀比価が約「1：5」と金が国際相場に比べて極端に安かったため。",
+                dummyAnswers: [
+                    "外国の金銀比価が「1：1」であったのに対し、日本の金銀比価が「1：100」と銀が極端に安かったため。",
+                    "幕府がすべての大名に命令して、城の天守閣の瓦をすべて純金製に作り替えさせたため。",
+                    "日米修好通商条約の条文で、日本人は金貨を一切所持してはならないと定められていたため。"
+                ],
+                explanation: "日本は金1：銀5（銀が高くて金が安い）、外国は金1：銀15！外国人商人はメキシコ銀貨を日本の一分銀に交換し、それを日本の小判（金貨）に替えて海外へ持ち出すだけで3倍もの莫大な利益を得ました！"
+            },
+            {
+                category: "17. 金貨流出対策と万延小判の改鋳（1860年） (No.42)",
+                question: "大量の金貨流出を食い止めるため、1860年に幕府が実施した通貨対策とその結果として、正しいものはどれか？",
+                correctAnswer: "金の含有量を従来の約3分の1に減らして国際相場に合わせた「万延小判」を改鋳したが、通貨価値の下落により物価騰貴（インフレ）に拍車がかかった。",
+                dummyAnswers: [
+                    "金の含有量を従来の5倍に増やした「慶長小判」を新たに鋳造し、すべての外国人に無料で配布した。",
+                    "金貨・銀貨・銭貨の使用をすべて廃止し、全国民に紙幣（藩札）のみを使わせることで物価を半分に引き下げた。",
+                    "アメリカから大量の金塊を輸入して幕府の財政黒字が1000万両に達し、全国の年貢が免除された。"
+                ],
+                explanation: "幕府は1860年に金の含有量を約3分の1に減らした「万延小判」を発行して金貨流出を止めましたが、同時に貿易による物資不足と重なり激しい物価騰貴（インフレーション）を引き起こしました。"
+            },
+            {
+                category: "18. 史料読解①：日米和親条約（1854年） (No.42)",
+                question: "次の史料（日米和親条約）の空欄（ A ）・（ B ）に入る語句の組み合わせとして、正しいものはどれか？\n「第二ヶ条 一 伊豆（ A ）・松前地（ B ）の両港へ、日本政府に於て、亜墨利加船薪水・食料・石炭欠乏の品を、日本人にて調ひ候丈は給し候為メ、渡来の儀差し免し候……」",
+                correctAnswer: "A：下田 ／ B：箱館",
+                dummyAnswers: [
+                    "A：横浜 ／ B：長崎",
+                    "A：新潟 ／ B：兵庫",
+                    "A：浦賀 ／ B：堺"
+                ],
+                explanation: "日米和親条約第二ヶ条で開港が定められたのは「伊豆下田」と「松前地箱館」の2港です！また第九ヶ条には片務的最恵国待遇が規定されています。"
+            },
+            {
+                category: "19. 史料読解②：日米修好通商条約（1858年） (No.42)",
+                question: "次の史料（日米修好通商条約 第六条）が規定している内容として、正しいものはどれか？\n「第六条 日本人に対し、法を犯せる亜墨利加人は、亜墨利加コンシュル裁判所にて吟味の上、亜墨利加の法度を以て罰すべし。」",
+                correctAnswer: "日本で罪を犯したアメリカ人を日本の裁判所・法律ではなくアメリカ領事が自国の法律で裁く「領事裁判権（治外法権）」の容認。",
+                dummyAnswers: [
+                    "日本が輸入品・輸出品の関税率を自由に決定できる「関税自主権」の確立。",
+                    "外国人が日本の国内を自由に旅行し、どこにでも土地を購入して工場を建てられる「内地雑居」の許可。",
+                    "日本人がアメリカ本土へ移住した際に、アメリカの選挙権と被選挙権を無条件で与える規定。"
+                ],
+                explanation: "「コンシュル（領事）裁判所にて吟味の上、亜墨利加の法度を以て罰すべし」は、まさに領事裁判権（治外法権）の容認を示す重要史料です！"
+            },
+            {
+                category: "20. 開国・開港の年号並び替え（年代順） (No.42)",
+                question: "次の4つの出来事を年代の古い順（①→②→③→④）に正しく並べ替えたものはどれか？\nア：日米修好通商条約の無勅許調印\nイ：ペリーの浦賀来航\nウ：五品江戸廻送令の発布・万延小判の改鋳\nエ：日米和親条約・日露和親条約の締結",
+                correctAnswer: "イ（1853） → エ（1854） → ア（1858） → ウ（1860）",
+                dummyAnswers: [
+                    "イ（1853） → ア（1858） → エ（1854） → ウ（1860）",
+                    "エ（1854） → イ（1853） → ウ（1860） → ア（1858）",
+                    "ア（1858） → イ（1853） → エ（1854） → ウ（1860）"
+                ],
+                explanation: "1853年ペリー来航 → 1854年日米・日露和親条約 → 1858年日米修好通商条約 → 1859年開港貿易開始 → 1860年五品江戸廻送令・万延小判改鋳、の順番です！"
+            },
+            {
+                category: "21. 条約内容の比較（和親条約 vs 修好通商条約） (No.42)",
+                question: "「日米和親条約（1854）」と「日米修好通商条約（1858）」の違いに関する説明として、誤っているものはどれか？",
+                correctAnswer: "日米和親条約は朝廷の勅許を得ずに調印されたのに対し、日米修好通商条約は孝明天皇の全面的な賛成と勅許を得て調印された。",
+                dummyAnswers: [
+                    "日米和親条約は薪水・食料の供給と漂流民救助を主目的とし自由貿易は認めなかったが、日米修好通商条約は開港場の居留地での自由貿易を認めた。",
+                    "日米和親条約は下田・箱館の2港を開港したが、日米修好通商条約は新たに神奈川・長崎・新潟・兵庫の4港を開港（下田は閉鎖）し江戸・大坂を開市した。",
+                    "日米和親条約の調印時の老中首座は阿部正弘であったが、日米修好通商条約の調印時の大老は井伊直弼であった。"
+                ],
+                explanation: "逆です！日米修好通商条約こそが、孝明天皇の反対を押し切って大老・井伊直弼が「無勅許調印（違勅調印）」した条約です！"
+            },
+            {
+                category: "22. プリントNo.42 総合まとめ確認 (No.42)",
+                question: "開国と開港貿易が幕末の日本社会に及ぼした総合的な影響として、誤っているものはどれか？",
+                correctAnswer: "開港貿易によって物価が大幅に下落し生活が豊かになったため、国内では一揆や打ちこわし、尊王攘夷運動が完全に沈静化した。",
+                dummyAnswers: [
+                    "幕府が朝廷や諸大名に外交方針を諮問し、さらに無勅許で通商条約に調印したことで、幕府の権威が低下し朝廷や雄藩の発言力が増大した。",
+                    "貿易による物資不足、金貨流出、万延小判の改鋳などが重なり、急激な物価騰貴が起きて下級武士や庶民の生活が困窮した。",
+                    "外国人居留地の設置や経済的混乱への不満から、各地で一揆・打ちこわしが頻発するとともに、外国勢力と幕府を批判する尊王攘夷運動が激化していった。"
+                ],
+                explanation: "急激なインフレ（物価騰貴）や幕府の独断調印への反発が、次回の「尊王攘夷運動・公武合体・倒幕」へとつながっていきます！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-teal-50 hover:border-teal-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-teal-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-teal-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-teal-50', 'hover:border-teal-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：開国・開港貿易 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！日米・日露和親条約、安政の改革、日米修好通商条約から開港貿易の統計・五品江戸廻送令・金銀比価による金貨流出まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-teal-100 text-teal-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！条約の内容や開港貿易が国内経済に与えた影響がしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント42要点まとめ」ボタンから、和親条約と修好通商条約の違いや金銀比価（1:5と1:15）を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.42をもう一度チェック！①日米・日露和親条約、②日米修好通商条約（不平等2点・開港4港・開市2都市）、③貿易品と金貨流出・万延小判を整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
